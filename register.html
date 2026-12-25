@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registration</title>
+</head>
+<body>
+  <h2 style="text-align: center;">Registration</h2>
+  <hr>
+
+  <form action="Thankyou.html" method="get">
+    <!-- حقل مخفي لرقم المستخدم -->
+    <input type="hidden" name="user_id" value="12345">
+
+    <table border="1" cellpadding="8" cellspacing="0" align="center" style="width: 60%;">
+      <!-- الاسم الأول -->
+      <tr>
+        <td><label for="fname">First Name:</label></td>
+        <td>
+          <input type="text" id="fname" name="fname" pattern="[A-Za-z\s]+" title="Only letters are allowed" required>
+        </td>
+      </tr>
+
+      <!-- الاسم الأخير -->
+      <tr>
+        <td><label for="lname">Last Name:</label></td>
+        <td>
+          <input type="text" id="lname" name="lname" pattern="[A-Za-z\s]+" title="Only letters are allowed" required>
+        </td>
+      </tr>
+
+      <!-- البريد الإلكتروني -->
+      <tr>
+        <td><label for="email">Email:</label></td>
+        <td>
+          <input type="email" id="email" name="email" required>
+        </td>
+      </tr>
+
+      <!-- كلمة المرور -->
+      <tr>
+        <td><label for="pass">Password:</label></td>
+        <td>
+          <input
+            type="password"
+            id="pass"
+            name="pass"
+            pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?=.*[\W_]).{8,}"
+            title="Must contain at least 8 characters, including uppercase, lowercase, number, and special character"
+            required
+          >
+        </td>
+      </tr>
+
+      <!-- تكرار كلمة المرور -->
+      <tr>
+        <td><label for="rpass">Repeat Password:</label></td>
+        <td>
+          <input
+            type="password"
+            id="rpass"
+            name="rpass"
+            pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?=.*[\W_]).{8,}"
+            title="Must match the password criteria"
+            required
+          >
+        </td>
+      </tr>
+
+      <!-- صورة المستخدم -->
+      <tr>
+        <td><label for="pic">User Picture:</label></td>
+        <td>
+          <input type="file" id="pic" name="pic" accept="image/*">
+        </td>
+      </tr>
+
+      <!-- النوع -->
+      <tr>
+        <td>Gender:</td>
+        <td>
+          <input type="radio" id="male" name="gender" value="male" required>
+          <label for="male">Male</label><br>
+          <input type="radio" id="female" name="gender" value="female">
+          <label for="female">Female</label>
+        </td>
+      </tr>
+
+      <!-- الكلية -->
+      <tr>
+        <td><label for="faculty">Faculty:</label></td>
+        <td>
+          <select id="faculty" name="faculty">
+            <option value="cs">Computer Science</option>
+            <option value="eng">Engineering</option>
+            <option value="med">Medicine</option>
+            <option value="com">Commerce</option>
+          </select>
+        </td>
+      </tr>
+
+      <!-- الاهتمامات -->
+      <tr>
+        <td>Interests:</td>
+        <td>
+          <input type="checkbox" id="swim" name="interests" value="swimming">
+          <label for="swim">Swimming</label><br>
+          <input type="checkbox" id="read" name="interests" value="reading">
+          <label for="read">Reading</label><br>
+          <input type="checkbox" id="prog" name="interests" value="programming">
+          <label for="prog">Programming</label>
+        </td>
+      </tr>
+
+      <!-- نبذة عنك -->
+      <tr>
+        <td><label for="about">About you:</label></td>
+        <td>
+          <textarea id="about" name="about" rows="4" cols="35"></textarea>
+        </td>
+      </tr>
+
+      <!-- رقم الهاتف المصري -->
+      <tr>
+        <td><label for="phone">Phone Number:</label></td>
+        <td>
+          <input
+            type="tel"
+            id="phone"
+            name="phone"
+            pattern="^(010|011|012|015)[0-9]{8}$"
+            placeholder="01XXXXXXXXX"
+            title="Must be a valid 11-digit Egyptian phone number starting with 010, 011, 012, or 015"
+            required
+          >
+        </td>
+      </tr>
+
+      <!-- المعدل التراكمي -->
+      <tr>
+        <td><label for="gpa">GPA:</label></td>
+        <td>
+          <input type="number" id="gpa" name="gpa" min="0" max="4" step="0.1" required>
+        </td>
+      </tr>
+
+      <!-- تاريخ الميلاد -->
+      <tr>
+        <td><label for="dob">Date of Birth:</label></td>
+        <td>
+          <input type="date" id="dob" name="dob">
+        </td>
+      </tr>
+
+      <!-- الموافقة على الشروط -->
+      <tr>
+        <td colspan="2" style="text-align: center;">
+          <input type="checkbox" id="terms" name="terms" required>
+          <label for="terms">
+            I agreed to the <a href="terms.html" target="_blank" rel="noopener noreferrer">terms and conditions</a>
+          </label>
+        </td>
+      </tr>
+
+      <!-- أزرار الإرسال وإعادة التعيين -->
+      <tr>
+        <td colspan="2" style="text-align: center;">
+          <input type="submit" value="Submit">
+          <input type="reset" value="Reset">
+        </td>
+      </tr>
+    </table>
+  </form>
+</body>
+</html>
